@@ -49,7 +49,7 @@ Now try to run Mitmproxy again and this time you should see famous Mitmproxy int
 Install [Tamper's devtools extension from Chrome Web Store](https://chrome.google.com/webstore/detail/tamper/mabhojhgigkmnkppkncbkblecnnanfmd)
 
 ##### Step 6:
-To Debug website with SSL enabled you should have to authorize Mitmproxy, open [http://mitm.it](http://mitm.it) and click on _Apple_ (for any platform you intend to use Mitmproxy) icon and this will download the certificate, just open this certificate and install it in keychain.
+To Debug website with SSL enabled you have to authorize Mitmproxy, open [http://mitm.it](http://mitm.it) and click on _Apple_ (for any platform you intend to use Mitmproxy) icon and this will download the certificate, just open this certificate and install it in keychain.
 
 ##### Step 7:
 Now open your target website in Chrome and enable _Dev Tools_ (cmd+alt+I) and open _Tamper panel_ and click on little wheel icon on bottom left hand of tamper panel to open tamper settings and restart proxy. Now just enable Tamper from top right corner and you are good to go (if everything is correct Tamper icon should turn blue).
