@@ -1,1 +1,1 @@
-Having issues installing Tamper? Check out the [troubleshooting page](https://github.com/dutzi/tamper/wiki/Troubleshooting)
+Having issues installing Tamper? Check out the [troubleshooting page](https://github.com/dutzi/tamper/wiki/Troubleshooting).
