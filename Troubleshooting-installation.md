@@ -51,5 +51,16 @@ Install [Tamper's devtools extension from Chrome Web Store](https://chrome.googl
 ##### Step 6:
 To Debug website with SSL enabled you have to authorize Mitmproxy, open [http://mitm.it](http://mitm.it) and click on _Apple_ (for any platform you intend to use Mitmproxy) icon and this will download the certificate, just open this certificate and install it in keychain.
 
+> Note: if you open http://mitm.it and you see a blank page or error message then you need to check if mitmproxy is working properly, one trick is to close any programs that may be conflicting with mitmproxy's default port 8080
+
 ##### Step 7:
 Now open your target website in Chrome and enable _Dev Tools_ (cmd+alt+I) and open _Tamper panel_ and click on little wheel icon on bottom left hand of tamper panel to open tamper settings and restart proxy. Now just enable Tamper from top right corner and you are good to go (if everything is correct Tamper icon should turn blue).
+
+> Note: if default proxy port 8080 in Tamper settings doesn't work then try a different one like 8181 and restart proxy.
+
+## Other Settings
+
+if you are mac user and want to use your favourite editor to edit tamper scripts then use full application path. For phpstorm use something like this in Tamper settings (wheel icon) in 'Editor Command Line' input field
+```
+/usr/local/bin/pstorm
+```
