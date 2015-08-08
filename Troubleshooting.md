@@ -35,7 +35,55 @@ Now verify that Mitmproxy is working by typing in this command `mitmproxy`, if y
 
 > You are using an outdated version of pyOpenSSL: mitmproxy requires pyOpenSSL 0.14 or greater. Your pyOpenSSL 0.13.1 installation is located at /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/OpenSSL
 
-Then fear not, just rename old folder and you are good to go, use this command to rename the folder (change the path according to your PyOpenSSL installation path):
+or 
+
+> Traceback (most recent call last):
+  File "/usr/local/bin/mitmproxy", line 9, in <module>
+    load_entry_point('mitmproxy==0.13', 'console_scripts', 'mitmproxy')()
+  File "/Library/Python/2.7/site-packages/pkg_resources/__init__.py", line 558, in load_entry_point
+    return get_distribution(dist).load_entry_point(group, name)
+  File "/Library/Python/2.7/site-packages/pkg_resources/__init__.py", line 2682, in load_entry_point
+    return ep.load()
+  File "/Library/Python/2.7/site-packages/pkg_resources/__init__.py", line 2355, in load
+    return self.resolve()
+  File "/Library/Python/2.7/site-packages/pkg_resources/__init__.py", line 2361, in resolve
+    module = __import__(self.module_name, fromlist=['__name__'], level=0)
+  File "/Library/Python/2.7/site-packages/libmproxy/main.py", line 7, in <module>
+    from . import version, cmdline
+  File "/Library/Python/2.7/site-packages/libmproxy/cmdline.py", line 5, in <module>
+    from netlib import http
+  File "/Library/Python/2.7/site-packages/netlib/http.py", line 7, in <module>
+    from . import odict, utils, tcp, http_status
+  File "/Library/Python/2.7/site-packages/netlib/tcp.py", line 26, in <module>
+    'TLSv1.2': SSL.TLSv1_2_METHOD,
+AttributeError: 'module' object has no attribute 'TLSv1_2_METHOD'
+
+or 
+
+> Traceback (most recent call last):
+  File "/usr/local/bin/mitmproxy", line 9, in <module>
+    load_entry_point('mitmproxy==0.13.1', 'console_scripts', 'mitmproxy')()
+  File "/Library/Python/2.7/site-packages/distribute-0.6.28-py2.7.egg/pkg_resources.py", line 337, in load_entry_point
+    return get_distribution(dist).load_entry_point(group, name)
+  File "/Library/Python/2.7/site-packages/distribute-0.6.28-py2.7.egg/pkg_resources.py", line 2311, in load_entry_point
+    return ep.load()
+  File "/Library/Python/2.7/site-packages/distribute-0.6.28-py2.7.egg/pkg_resources.py", line 2017, in load
+    entry = __import__(self.module_name, globals(),globals(), ['__name__'])
+  File "/Library/Python/2.7/site-packages/libmproxy/main.py", line 7, in <module>
+    from . import version, cmdline
+  File "/Library/Python/2.7/site-packages/libmproxy/cmdline.py", line 6, in <module>
+    from . import filt, utils, version
+  File "/Library/Python/2.7/site-packages/libmproxy/filt.py", line 38, in <module>
+    from .protocol.http import decoded
+  File "/Library/Python/2.7/site-packages/libmproxy/protocol/__init__.py", line 1, in <module>
+    from .primitives import *
+  File "/Library/Python/2.7/site-packages/libmproxy/protocol/primitives.py", line 4, in <module>
+    import netlib.tcp
+  File "/Library/Python/2.7/site-packages/netlib/tcp.py", line 26, in <module>
+    'TLSv1.2': SSL.TLSv1_2_METHOD,
+AttributeError: 'module' object has no attribute 'TLSv1_2_METHOD'
+
+Then fear not, just rename old folder and you are good to go, use this command to rename the folder (change the path according to your PyOpenSSL installation path): more info here <https://github.com/mitmproxy/mitmproxy/issues/705>
 
 ```
 sudo mv /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/OpenSSL /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/_OpenSSL
