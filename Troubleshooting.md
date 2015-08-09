@@ -22,6 +22,9 @@ sudo pip install mitmproxy
 
 ##### Step 4:
 Now it is the time to install Tamper itself:
+
+> For best results it has been observed that you should **_CLOSE CHROME BROWSER_** for consistent first try install of Tamper
+
 ```
 sudo pip install tamper
 ```
