@@ -101,8 +101,8 @@ EDIT: If you see:
 > ImportError: dlopen(/Users/xxx/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so, 2): Library not loaded: libssl.1.0.0.dylib
   Referenced from: /Users/xxx/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so
   Reason: image not found
-```
-...  http://stackoverflow.com/a/30726895/435129 sorted it out for me. (I'm on OSX). π Dec 28 2015
+
+... http://stackoverflow.com/a/30726895/435129 sorted it out for me. (I'm on OSX). π Dec 28 2015
 
 
 ##### Step 5:
