@@ -96,6 +96,15 @@ Now try to run Mitmproxy again and this time you should see famous Mitmproxy int
 
 > Note: (This setting is not required for Tamper to work, just to validate correct Mitmproxy installation) You can also change your network settings to see if Mitmproxy is intercepting the traffic, Open *System Preferences* → *Network* → *WIFI* or *Ethernet* → *Advance* → *Proxies* → *Web Proxy (HTTP)* → Web Proxy Server = 127.0.0.1:8080, save these details and apply them
 
+EDIT: If you see:
+`
+ImportError: dlopen(/Users/pi/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so, 2): Library not loaded: libssl.1.0.0.dylib
+  Referenced from: /Users/pi/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so
+  Reason: image not found
+`
+... http://stackoverflow.com/a/30726895/435129 sorted it out for me. (I'm on OSX). π Dec 28 2015
+
+
 ##### Step 5:
 Install [Tamper's devtools extension from Chrome Web Store](https://chrome.google.com/webstore/detail/tamper/mabhojhgigkmnkppkncbkblecnnanfmd)
 
