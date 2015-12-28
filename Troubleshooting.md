@@ -86,23 +86,24 @@ or
     'TLSv1.2': SSL.TLSv1_2_METHOD,
 AttributeError: 'module' object has no attribute 'TLSv1_2_METHOD'
 
-Then fear not, just rename old folder and you are good to go, use this command to rename the folder (change the path according to your PyOpenSSL installation path): more info here <https://github.com/mitmproxy/mitmproxy/issues/705>
-
+Then fear not, just rename old folder and you are good to go, use this command:
 ```
 sudo mv /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/OpenSSL /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/_OpenSSL
 ```
+... to rename the folder (change the path according to your PyOpenSSL installation path): more info here <https://github.com/mitmproxy/mitmproxy/issues/705>
+
 
 Now try to run Mitmproxy again and this time you should see famous Mitmproxy interface.
 
 > Note: (This setting is not required for Tamper to work, just to validate correct Mitmproxy installation) You can also change your network settings to see if Mitmproxy is intercepting the traffic, Open *System Preferences* → *Network* → *WIFI* or *Ethernet* → *Advance* → *Proxies* → *Web Proxy (HTTP)* → Web Proxy Server = 127.0.0.1:8080, save these details and apply them
 
 EDIT: If you see:
-`
+```
 ImportError: dlopen(/Users/pi/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so, 2): Library not loaded: libssl.1.0.0.dylib
   Referenced from: /Users/pi/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so
   Reason: image not found
-`
-... http://stackoverflow.com/a/30726895/435129 sorted it out for me. (I'm on OSX). π Dec 28 2015
+```
+...  http://stackoverflow.com/a/30726895/435129 sorted it out for me. (I'm on OSX). π Dec 28 2015
 
 
 ##### Step 5:
