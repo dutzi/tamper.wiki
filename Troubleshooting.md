@@ -106,12 +106,13 @@ If you see:
 Install [Tamper's devtools extension](https://chrome.google.com/webstore/detail/tamper/mabhojhgigkmnkppkncbkblecnnanfmd) from Chrome Web Store
 
 ##### Step 6:
-To Debug website with SSL enabled you have to authorize Mitmproxy, open [http://mitm.it](http://mitm.it) and click on _Apple_ (for any platform you intend to use Mitmproxy) icon and this will download the certificate, just open this certificate and install it in keychain.
+Before intercepting SSL communication you need to authorize Mitmproxy.
+Open [http://mitm.it](http://mitm.it) (while Mitmproxy is running) and click on _Apple_ (for any platform you intend to use Mitmproxy) icon. This will download a certificate, just open it and add it to Keychain.
 
 > Note: if you open http://mitm.it and you see a blank page or error message then you need to check if mitmproxy is working properly, one trick is to close any programs that may be conflicting with mitmproxy's default port 8080
 
 ##### Step 7:
-Now open your target website in Chrome and enable _Dev Tools_ (cmd+alt+I) and open _Tamper panel_ and click on little wheel icon on bottom left hand of tamper panel to open tamper settings and restart proxy. Now just enable Tamper from top right corner and you are good to go (if everything is correct Tamper icon should turn blue).
+Now open your target website in Chrome and enable _Devtools_ (Cmd+Alt+I) and open _Tamper panel_ and click on little cog icon at bottom left corner of tamper panel to open tamper settings and restart proxy. Now just enable Tamper from top right corner and you are good to go (if everything is correct Tamper icon should turn blue).
 
 > Note: if default proxy port 8080 in Tamper settings doesn't work then try a different one like 8181 and restart proxy.
 
