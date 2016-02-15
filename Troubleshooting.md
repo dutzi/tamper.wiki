@@ -3,38 +3,36 @@ Tamper should install any missing dependencies. If however you encounter any err
 > All instruction given below are for OS X and tested on OS X Yosemite. Command mentioned below are for console/terminal, some of these command will require _sudo_ (administrator) access.
 
 ##### Step 1:
-Install or update your xcode (this will take about 15 minutes depending on your internet connection):
+Install or update your xcode (this should take around 15 minutes depending on your internet connection):
 ```
 xcode-select --install
 ```
 
 ##### Step 2:
-Tamper and Mitmproxy are based on Python so we have to install *Python Package Index (pip)*:
+Tamper and Mitmproxy are distributed through *Python Package Index (pip)*, so we have to install it:
 ```
 sudo easy_install pip
 ```
 
 ##### Step 3:
-After xcode & pip installation, install Mitmproxy: 
+Install Mitmproxy: 
 ```
 sudo pip install mitmproxy
 ```
 
 ##### Step 4:
-Now it is the time to install Tamper itself:
-
-> For best results it has been observed that you should **_CLOSE CHROME BROWSER_** for consistent first try install of Tamper
+Installl Tamper:
 
 ```
 sudo pip install tamper
 ```
-If tamper installation is successful you should see following message at the end:
+If tamper installation is successful you should see something like this at the end:
 
 > Successfully installed tamper mitmproxy pyOpenSSL Pillow netlib lxml Werkzeug Jinja2 itsdangerous certifi backports.ssl-match-hostname cryptography markupsafe cffi pycparser
 
 > Note: You can also view all installed packages in <strong>pip</strong> with this command <code>pip list</code>
 
-Now verify that Mitmproxy is working by typing in this command `mitmproxy`, if you see a following or similar error:
+Now verify that Mitmproxy is working by typing in this command `mitmproxy`, if you see a following message:
 
 > You are using an outdated version of pyOpenSSL: mitmproxy requires pyOpenSSL 0.14 or greater. Your pyOpenSSL 0.13.1 installation is located at /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/OpenSSL
 
@@ -93,20 +91,19 @@ sudo mv /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/pyth
 ... to rename the folder (change the path according to your PyOpenSSL installation path): more info here <https://github.com/mitmproxy/mitmproxy/issues/705>
 
 
-Now try to run Mitmproxy again and this time you should see famous Mitmproxy interface.
+Now try running Mitmproxy again.
 
-> Note: (This setting is not required for Tamper to work, just to validate correct Mitmproxy installation) You can also change your network settings to see if Mitmproxy is intercepting the traffic, Open *System Preferences* → *Network* → *WIFI* or *Ethernet* → *Advance* → *Proxies* → *Web Proxy (HTTP)* → Web Proxy Server = 127.0.0.1:8080, save these details and apply them
+**Note:** You can also change your network settings to see if Mitmproxy is intercepting the traffic. Open *System Preferences* → *Network* → *WIFI* or *Ethernet* → *Advance* → *Proxies* → *Web Proxy (HTTP)* → Web Proxy Server = 127.0.0.1:8080.
 
-EDIT: If you see:
+If you see:
 > ImportError: dlopen(/Users/xxx/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so, 2): Library not loaded: libssl.1.0.0.dylib
   Referenced from: /Users/xxx/anaconda/envs/py2x/lib/python2.7/site-packages/cryptography/hazmat/bindings/_openssl.so
   Reason: image not found
 
-... http://stackoverflow.com/a/30726895/435129 sorted it out for me. (I'm on OSX). π Dec 28 2015
-
+... http://stackoverflow.com/a/30726895/435129 sorted it out for me. (I'm on OSX).
 
 ##### Step 5:
-Install [Tamper's devtools extension from Chrome Web Store](https://chrome.google.com/webstore/detail/tamper/mabhojhgigkmnkppkncbkblecnnanfmd)
+Install [Tamper's devtools extension](https://chrome.google.com/webstore/detail/tamper/mabhojhgigkmnkppkncbkblecnnanfmd) from Chrome Web Store
 
 ##### Step 6:
 To Debug website with SSL enabled you have to authorize Mitmproxy, open [http://mitm.it](http://mitm.it) and click on _Apple_ (for any platform you intend to use Mitmproxy) icon and this will download the certificate, just open this certificate and install it in keychain.
