@@ -1,6 +1,6 @@
 Tamper should install any missing dependencies. If however you encounter any errors during Tamper installation then follow detailed installation guide below (Tested on OS X only):
 
-> All instruction given below are for OS X and tested on OS X Yosemite. Command mentioned below are for console/terminal, some of these command will require _sudo_ (administrator) access.
+> All instruction given below are for OS X and tested on El Capitan. Command mentioned below are for console/terminal, some of these command will require _sudo_ (administrator) access.
 
 ##### Step 1:
 Install or update your xcode (this should take around 15 minutes depending on your internet connection):
@@ -9,30 +9,46 @@ xcode-select --install
 ```
 
 ##### Step 2:
-Tamper and Mitmproxy are distributed through *Python Package Index (pip)*, so we have to install it:
+To install Tamper you need python, the version of Python that ships with OS X is great for learning but it’s not good for development. The version shipped with OS X may be out of date from the official current Python release, which is considered the stable production version. ([source](http://docs.python-guide.org/en/latest/starting/install/osx/)).
+
+So to install python type following in terminal
 ```
-sudo easy_install pip
+brew install python
+```
+> if you don't have *brew* then type following in terminal to install it first
+```
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
+##### Step 2:
+Tamper is distributed through _**pip** (Python Package Index)_, pip is automatically installed when you install python, to verify type following command in terminal
+```
+which pip
+```
+> If pip was installed previously and you installed some packages then newly installed pip (though brew install python) will continue to use old path (/Library/Python/2.7/site-packages) to install/update/delete packages, this is OSX's version of python and using that will most probably fail pip package managment, one easy fix to avoid pip failing is to remove all packages from old site-packages, after that pip should links back to newly installed python, type in this command to remove site-packages 
+```
+pip freeze | sudo xargs pip uninstall -y
+```
+You may have to uninstall python and install it back again after above step
+```
+brew uninstall python
+brew install python
 ```
 
 ##### Step 3:
-Install Mitmproxy: 
+By now your **python** and **pip** both should be installed and working perfectly, so now proceed with installation of tamper
 ```
-sudo pip install mitmproxy
+pip install tamper
 ```
-
-##### Step 4:
-Installl Tamper:
-
-```
-sudo pip install tamper
-```
-If tamper installation is successful you should see something like this at the end:
+If tamper installation was successful you should see something like this at the end:
 
 > Successfully installed tamper mitmproxy pyOpenSSL Pillow netlib lxml Werkzeug Jinja2 itsdangerous certifi backports.ssl-match-hostname cryptography markupsafe cffi pycparser
 
-> Note: You can also view all installed packages in <strong>pip</strong> with this command <code>pip list</code>
+if you don't see above message continue with below steps because sometimes even a small error stops this message from appearing
 
-Now verify that Mitmproxy is working by typing in this command `mitmproxy`, if you see a following message:
+> Note: You can also view all installed packages in <strong>pip</strong> with this command <code>pip list</code>, if tamper was installed it should show in there
+
+Tamper depends on mitmproxy (mitmproxy is installed as part of tamper installation) to route files, so now verify that Mitmproxy is working by typing in this command `mitmproxy` in terminal, if you see a following message:
 
 > You are using an outdated version of pyOpenSSL: mitmproxy requires pyOpenSSL 0.14 or greater. Your pyOpenSSL 0.13.1 installation is located at /System/Library/Frameworks/Python.framework/Versions/2.7/Extras/lib/python/OpenSSL
 
