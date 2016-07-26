@@ -138,3 +138,7 @@ if you are mac user and want to use your favourite editor to edit tamper scripts
 ```
 /usr/local/bin/pstorm
 ```
+
+## Other issues
+**HTTPS websites suddenly stops loading when Tamper turned on**
+Most probably mitmproxy which tamper depends on traffic sniffing is not starting properly, trying killing tamper.py process and see if it helps
