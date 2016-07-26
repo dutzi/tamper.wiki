@@ -140,5 +140,7 @@ if you are mac user and want to use your favourite editor to edit tamper scripts
 ```
 
 ## Other issues
-**HTTPS websites suddenly stops loading when Tamper turned on**
-Most probably mitmproxy which tamper depends on traffic sniffing is not starting properly, trying killing tamper.py process and see if it helps
+1. **HTTPS websites suddenly stops loading when Tamper turned on**
+Most probably mitmproxy which tamper depends on traffic sniffing is not starting properly, trying killing tamper.py process and see if it helps, `ps aux | grep 'tamper.py'` and `kill -9 <PROCESS ID>`
+2. *Remote debugging on android/IOS showing traffic in Tamper console but files not mapping*
+Make sure your wifi has correct proxy settings, your host machine IP address and port on which tamper is running (usually 8080)
