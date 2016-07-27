@@ -145,3 +145,6 @@ Most probably mitmproxy which tamper depends on traffic sniffing is not starting
 
 2. **Remote debugging on android/IOS showing traffic in Tamper console but files not mapping.**
 Make sure your wifi has correct proxy settings, your host machine IP address and port on which tamper is running (usually 8080)
+
+3. **Can't Previously edited files**
+If you clicking on script/css or any file you edited through Tamper and clicking on it is not opening the file then most probably its deleted and doesn't exist, to backup your files regularly and move your changes to out side of Tamper for reliability. Or you can try to find the file in Tamper folder, just edit any file and see its path and if that has the your desired file in there.
